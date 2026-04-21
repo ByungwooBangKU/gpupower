@@ -1,0 +1,27 @@
+{
+    "name": "V100_PCIe",
+    "_note": "Placeholder. All `results.*` arrays are intentionally empty. Re-run ubench/energy_load.ipynb and ubench/energy_load_div.ipynb on real V100 hardware at the clock pinned via `nvidia-smi -ac`, then populate these arrays. Do NOT use the A100 values - V100 has different L1/L2/DRAM/shmem energy-per-access. The clock_mhz below is V100 PCIe base clock; adjust to match the clock you actually pin.",
+    "calibration": {
+        "clock_mhz": 1380,
+        "steps": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+        ],
+        "unit": "nJ",
+        "results": {
+            "l1": [],
+            "l2": [],
+            "dram": [],
+            "shmem": []
+        }
+    }
+}
