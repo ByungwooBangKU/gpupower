@@ -31,7 +31,7 @@ do
         --no-checkpoints \
         -b $bsize \
         --prof 6 \
-        --gpu_name a100 \
+        --gpu_name v100 \
         --do_energy_profile \
         --energy_profile_delay_ms 5000 \
         --gpu_id 0 \
@@ -46,7 +46,7 @@ do
     CUDA_LAUNCH_BLOCKING=1 ncu -f --target-processes all \
     --clock-control none \
     --profile-from-start no \
-    -o "a100_${bsize}_fp_eager_ncu_${SLURM_JOB_ID}_${i}" \
+    -o "v100_${bsize}_fp_eager_ncu_${SLURM_JOB_ID}_${i}" \
     --metrics ${metrics} \
     --replay-mode application \
     python ./main.py \
@@ -57,7 +57,7 @@ do
     --no-checkpoints \
     -b $bsize \
     --prof 6 \
-    --gpu_name a100 \
+    --gpu_name v100 \
     --do_ncu_profile \
     --gpu_id 0 \
     --no-bench $DSDIR/imagenet
