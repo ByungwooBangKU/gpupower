@@ -1,0 +1,20 @@
+# Directories
+.vscode
+build/
+figures/
+measure/example
+logs/
+**/__pycache__
+.cache
+
+# Files
+*.app
+*.csv
+*.log
+*.ncu-rep
+*.o
+*.pdf
+*.png
+*.tar.gz
+*.trace.json
+*.txt
