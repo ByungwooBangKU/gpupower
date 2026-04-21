@@ -1,0 +1,3 @@
+[submodule "examples/cuda-samples"]
+	path = examples/cuda-samples
+	url = https://github.com/NVIDIA/cuda-samples.git
