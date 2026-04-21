@@ -10,7 +10,7 @@ CFLAGS = -Wall -Wextra -Wpedantic -std=c++11
 NVCC = nvcc
 
 # CUDA compiler flags
-NVCCFLAGS = -arch=sm_80 -G
+NVCCFLAGS = -arch=sm_70 -G
 
 # Object files
 OBJS = monitor.o example.o
