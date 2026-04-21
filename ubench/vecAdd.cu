@@ -13,7 +13,7 @@
 #endif
 
 #ifndef N_BLOCKS
-#define N_BLOCKS 108 * 4          // 108 SMs * 4 blocks per SM
+#define N_BLOCKS 80 * 4           // 80 SMs * 4 blocks per SM (V100)
 #endif
 
 #ifndef THREADS_PER_BLOCK

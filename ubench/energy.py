@@ -61,8 +61,8 @@ M_TRACES_PWR_ALT  = "power"
 M_TRACES_TEMP_ALT = "temperature"
 M_TRACES_CLK_ALT  = "clock"
 
-# A100 parameters
-NUMBER_OF_SMS = 108
+# V100 parameters
+NUMBER_OF_SMS = 80
 MIN_N_BLOCKS = 0
 POWER_THRESHOLD = 0
 
@@ -141,7 +141,7 @@ class EnergySweep:
     def __init__(
         self, gpu_id, size_n, stride_size, repeat_second_loop, load_from, n_blocks,
         threads_per_block, n_runs, log_dir, bench_type, static_window,
-        random_accesses=False, custom_build_dir=False, new_monitor=True
+        random_accesses=False, custom_build_dir=False, new_monitor=False
     ):
         # Check parameters
         if stride_size is None:
@@ -1529,7 +1529,7 @@ def compile_microbenchmark(
     if not os.path.exists(bin_exec) or force_compile:
         with open(compile_logs, "w", encoding="utf-8") as outfile:
             subprocess.run([
-                "nvcc", "-arch=sm_80",
+                "nvcc", "-arch=sm_70",
                 "-I../monitor" if new_monitor else "-I../measure",
                 f"-DGPU_ID={gpu_id}", f"-DLOAD_2={load_2}",
                 f"-DSIZE_N={size_n}", f"-DSTRIDE_SIZE={stride_size}",
